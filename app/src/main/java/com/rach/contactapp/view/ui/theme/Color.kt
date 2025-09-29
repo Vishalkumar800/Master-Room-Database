@@ -1,4 +1,4 @@
-package com.rach.contactapp.ui.theme
+package com.rach.contactapp.view.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

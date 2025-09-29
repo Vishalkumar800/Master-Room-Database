@@ -1,8 +1,8 @@
-package com.rach.contactapp
+package com.rach.contactapp.viewModel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.rach.contactapp.repo.ContactRepo
+import com.rach.contactapp.model.repo.ContactRepo
 
 class ViewModelFactory(
     private val repo: ContactRepo

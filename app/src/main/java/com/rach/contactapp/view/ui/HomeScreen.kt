@@ -1,4 +1,4 @@
-package com.rach.contactapp.ui
+package com.rach.contactapp.view.ui
 
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -47,9 +47,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.rach.contactapp.ContactState
-import com.rach.contactapp.MainViewModel
-import com.rach.contactapp.db.ContactEntity
+import com.rach.contactapp.viewModel.ContactState
+import com.rach.contactapp.viewModel.MainViewModel
+import com.rach.contactapp.model.local.ContactEntity
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,11 +63,10 @@ fun HomeScreen(
     var firstName by remember { mutableStateOf("") }
     var lastName by remember { mutableStateOf("") }
     var phoneNumber by remember { mutableStateOf("") }
-
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = {Text("HomeScreen")},
+                title = { Text("HomeScreen") },
                 modifier = Modifier.fillMaxWidth(),
                 navigationIcon = {
                     Icon(
@@ -102,14 +101,16 @@ fun HomeScreen(
 
             is ContactState.Empty -> {
                 EmptyScreen(
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier
+                        .fillMaxSize()
                         .padding(paddingValues)
                 )
             }
 
             is ContactState.Error -> {
                 ErrorScreen(
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier
+                        .fillMaxSize()
                         .padding(paddingValues),
                     errorMessage = result.errorMessage
                 )
@@ -143,10 +144,10 @@ fun HomeScreen(
             }
         }
 
-        if (showDialog){
+        if (showDialog) {
             AlertDialogExample(
                 modifier = Modifier.fillMaxWidth(),
-                onDismissRequest = {showDialog = false},
+                onDismissRequest = { showDialog = false },
                 firstName = firstName,
                 lastName = lastName,
                 phoneNumber = phoneNumber,
@@ -160,21 +161,21 @@ fun HomeScreen(
                     phoneNumber = it
                 },
                 onSaveButtonClick = {
-                   if (phoneNumber.isNotEmpty() && lastName.isNotEmpty() && phoneNumber.isNotEmpty()){
-                       viewModel.addContact(
-                           contactEntity = ContactEntity(
-                               firstName = firstName,
-                               lastName = lastName,
-                               phoneNumber = phoneNumber
-                           )
-                       )
-                       showDialog = false
-                       firstName = ""
-                       lastName = ""
-                       phoneNumber = ""
-                   }else{
-                       Toast.makeText(context,"All Field required", Toast.LENGTH_SHORT).show()
-                   }
+                    if (phoneNumber.isNotEmpty() && lastName.isNotEmpty() && phoneNumber.isNotEmpty()) {
+                        viewModel.addContact(
+                            contactEntity = ContactEntity(
+                                firstName = firstName,
+                                lastName = lastName,
+                                phoneNumber = phoneNumber
+                            )
+                        )
+                        showDialog = false
+                        firstName = ""
+                        lastName = ""
+                        phoneNumber = ""
+                    } else {
+                        Toast.makeText(context, "All Field required", Toast.LENGTH_SHORT).show()
+                    }
                 }
             )
         }

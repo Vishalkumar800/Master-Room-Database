@@ -5,19 +5,16 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.ViewModelProvider
-import com.rach.contactapp.db.AppDatabases
-import com.rach.contactapp.repo.ContactRepoImp
-import com.rach.contactapp.ui.HomeScreen
-import com.rach.contactapp.ui.theme.ContactAppTheme
+import com.rach.contactapp.model.local.AppDatabases
+import com.rach.contactapp.model.repo.ContactRepoImp
+import com.rach.contactapp.view.ui.HomeScreen
+import com.rach.contactapp.view.ui.theme.ContactAppTheme
+import com.rach.contactapp.viewModel.MainViewModel
+import com.rach.contactapp.viewModel.ViewModelFactory
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

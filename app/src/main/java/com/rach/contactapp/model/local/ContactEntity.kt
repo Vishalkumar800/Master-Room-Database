@@ -1,4 +1,4 @@
-package com.rach.contactapp.db
+package com.rach.contactapp.model.local
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

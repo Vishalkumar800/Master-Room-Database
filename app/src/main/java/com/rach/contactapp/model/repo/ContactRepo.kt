@@ -1,6 +1,6 @@
-package com.rach.contactapp.repo
+package com.rach.contactapp.model.repo
 
-import com.rach.contactapp.db.ContactEntity
+import com.rach.contactapp.model.local.ContactEntity
 import kotlinx.coroutines.flow.Flow
 
 interface ContactRepo {

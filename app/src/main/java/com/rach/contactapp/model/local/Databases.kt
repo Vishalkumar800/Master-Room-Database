@@ -1,4 +1,4 @@
-package com.rach.contactapp.db
+package com.rach.contactapp.model.local
 
 import android.content.Context
 import androidx.room.Database

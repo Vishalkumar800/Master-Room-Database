@@ -1,9 +1,9 @@
-package com.rach.contactapp
+package com.rach.contactapp.viewModel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.rach.contactapp.db.ContactEntity
-import com.rach.contactapp.repo.ContactRepo
+import com.rach.contactapp.model.local.ContactEntity
+import com.rach.contactapp.model.repo.ContactRepo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
