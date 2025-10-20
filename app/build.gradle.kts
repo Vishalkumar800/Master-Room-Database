@@ -66,4 +66,9 @@ dependencies {
     ksp("androidx.room:room-compiler:$room_version")
     // optional - Kotlin Extensions and Coroutines support for Room
     implementation("androidx.room:room-ktx:${room_version}")
+
+    val koin_version = "4.1.1"
+    implementation("io.insert-koin:koin-androidx-compose:${koin_version}")
+    implementation("io.insert-koin:koin-androidx-compose-navigation:${koin_version}")
+    implementation("io.insert-koin:koin-android:${koin_version}")
 }
